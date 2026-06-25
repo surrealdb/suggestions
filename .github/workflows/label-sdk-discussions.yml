@@ -1,0 +1,114 @@
+name: Label SDK discussions by selected SDK
+
+on:
+    discussion:
+        types: [created, edited, category_changed]
+
+permissions:
+    discussions: write
+
+jobs:
+    label-sdk:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Apply sdk label from the "Which SDK does this affect?" dropdown
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+              with:
+                  script: |
+                      const discussion = context.payload.discussion;
+                      const category = (discussion.category && discussion.category.name) || "";
+
+                      // Only act on SDKs-category discussions.
+                      if (category !== "SDKs") {
+                          console.log(`Category '${category}' is not 'SDKs' — nothing to do.`);
+                          return;
+                      }
+
+                      // Dropdown option -> repository label name.
+                      const SDK_LABELS = {
+                          "JavaScript / TypeScript": "sdk: javascript",
+                          "Python": "sdk: python",
+                          "Go": "sdk: golang",
+                          "Rust": "sdk: rust",
+                          "Java": "sdk: java",
+                          ".NET": "sdk: dotnet",
+                          "PHP": "sdk: php",
+                          "Kotlin": "sdk: kotlin",
+                          "Swift": "sdk: swift",
+                          "Haskell": "sdk: haskell",
+                          "Elixir": "sdk: elixir",
+                          "Dart": "sdk: dart",
+                          "C": "sdk: c",
+                          "Other": "sdk: other",
+                      };
+
+                      // Parse the dropdown value from the issue-form rendered body:
+                      //   ### Which SDK does this affect?
+                      //
+                      //   <value>
+                      const body = discussion.body || "";
+                      const match = body.match(/###\s*Which SDK does this affect\?\s*\n+\s*(.+)/);
+                      if (!match) {
+                          console.log("No 'Which SDK does this affect?' field found — skipping.");
+                          return;
+                      }
+                      const selection = match[1].trim();
+                      const desired = SDK_LABELS[selection];
+                      if (!desired) {
+                          console.log(`No label mapping for SDK selection '${selection}' — skipping.`);
+                          return;
+                      }
+
+                      const { owner, repo } = context.repo;
+
+                      // Fetch all repo labels + the discussion's current labels.
+                      const data = await github.graphql(
+                          `
+                          query($owner:String!,$repo:String!,$num:Int!){
+                              repository(owner:$owner,name:$repo){
+                                  labels(first:100){nodes{id name}}
+                                  discussion(number:$num){id labels(first:50){nodes{id name}}}
+                              }
+                          }`,
+                          { owner, repo, num: discussion.number },
+                      );
+
+                      const repoLabels = data.repository.labels.nodes;
+                      const desiredLabel = repoLabels.find((l) => l.name === desired);
+                      if (!desiredLabel) {
+                          console.log(`Label '${desired}' does not exist in this repo — skipping.`);
+                          return;
+                      }
+
+                      const discussionId = data.repository.discussion.id;
+                      const current = data.repository.discussion.labels.nodes;
+
+                      // Remove any other 'sdk: *' labels (handles a changed selection on edit).
+                      const stale = current
+                          .filter((l) => l.name.startsWith("sdk: ") && l.name !== desired)
+                          .map((l) => l.id);
+                      if (stale.length > 0) {
+                          await github.graphql(
+                              `
+                              mutation($id:ID!,$labels:[ID!]!){
+                                  removeLabelsFromLabelable(input:{labelableId:$id,labelIds:$labels}){clientMutationId}
+                              }`,
+                              { id: discussionId, labels: stale },
+                          );
+                          console.log(`Removed ${stale.length} stale sdk label(s).`);
+                      }
+
+                      // Add the desired label if it isn't already applied.
+                      if (!current.some((l) => l.name === desired)) {
+                          await github.graphql(
+                              `
+                              mutation($id:ID!,$labels:[ID!]!){
+                                  addLabelsToLabelable(input:{labelableId:$id,labelIds:$labels}){clientMutationId}
+                              }`,
+                              { id: discussionId, labels: [desiredLabel.id] },
+                          );
+                          console.log(`Applied '${desired}'.`);
+                      } else {
+                          console.log(`'${desired}' already present — no change.`);
+                      }
