@@ -1,0 +1,95 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for suggesting an improvement to SurrealQL!**
+
+        ### This category is for the query language
+
+        Use this form for **new features and improvements** to SurrealQL: syntax, functions, operators, types, query planning behaviour, and language semantics.
+
+        **This is NOT for:**
+        - Reporting bugs → [surrealdb/surrealdb issues](https://github.com/surrealdb/surrealdb/issues/new/choose)
+        - Server implementation details unrelated to the language → use **SurrealDB Server**
+        - Editor or IDE tooling → use **Integrations**
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord) or [surrealdb discussions](https://github.com/surrealdb/surrealdb/discussions)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New feature
+        - Improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your suggestion related to a problem?
+      description: What is the use case in which this suggestion is relevant?
+      placeholder: A clear and concise description of what the problem is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution
+      description: Describe the proposed syntax, function, or behaviour and how it might work.
+      placeholder: Include example queries where helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives you have considered.
+      placeholder: How do you work around this today?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: SurrealDB version
+      description: Copy and paste the output of `surreal version`
+      placeholder: surreal 2.0.0 for macOS on aarch64
+    validations:
+      required: true
+
+  - type: textarea
+    id: contribute
+    attributes:
+      label: Have you considered contributing this yourself?
+      description: Optionally provide further details...
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

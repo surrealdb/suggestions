@@ -1,0 +1,69 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for helping improve SurrealDB documentation!**
+
+        ### This category is for structural documentation improvements
+
+        Use this form for suggesting improvements to the [SurrealDB Documentation](https://surrealdb.com/docs): new sections, better navigation, missing guides, outdated information, or improved learning paths.
+
+        **This is NOT for:**
+        - Product feature requests → use the relevant product category
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New documentation section or guide
+        - Improvement to existing documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Describe the improvement
+      description: What would make the documentation better? Include what problems the current documentation causes.
+      placeholder: |
+        Example: Information about a specific new feature is incomplete or not in-depth enough.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you reorganise or extend the documentation?
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

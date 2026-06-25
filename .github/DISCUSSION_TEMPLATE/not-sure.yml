@@ -1,0 +1,92 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for your suggestion!**
+
+        ### Not sure where this belongs? No problem.
+
+        Sometimes ideas do not fit neatly into a single category. Use this form when you are unsure which product area is the best fit.
+
+        Do not worry about getting it perfect. Maintainers can help route your suggestion to the right place.
+
+        **This is NOT for:**
+        - Reporting bugs → see the [README](https://github.com/surrealdb/suggestions#looking-to-report-a-bug-or-issue-instead) for issue trackers
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord) or [surrealdb discussions](https://github.com/surrealdb/surrealdb/discussions)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New feature
+        - Improvement
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Describe your suggestion
+      description: What would you like SurrealDB to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why_unsure
+    attributes:
+      label: Why the uncertainty?
+      description: What makes it hard to categorise this suggestion? (optional)
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How might this work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected_areas
+    attributes:
+      label: What areas might this affect?
+      description: Take your best guess at which parts of the ecosystem this might involve. (optional)
+      placeholder: |
+        Example: Maybe SurrealDB Server for storage, Surrealist for visualisation, and the JavaScript SDK for client access?
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives or workarounds you have considered.
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

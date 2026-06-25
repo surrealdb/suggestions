@@ -1,0 +1,127 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for suggesting an improvement to a SurrealDB SDK!**
+
+        ### This category is for official client libraries
+
+        Use this form for **new features and improvements** to official SurrealDB SDKs and language bindings.
+
+        **This is NOT for:**
+        - Reporting bugs → open an issue in the relevant SDK repository (see links below)
+        - Server or SurrealQL changes → use **SurrealDB Server** or **SurrealQL**
+        - Third-party community libraries → use **Integrations**
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
+
+        SDK issue trackers: [JavaScript](https://github.com/surrealdb/surrealdb.js/issues) · [Python](https://github.com/surrealdb/surrealdb.py/issues) · [Go](https://github.com/surrealdb/surrealdb.go/issues) · [Rust](https://github.com/surrealdb/surrealdb.rs/issues) · [Java](https://github.com/surrealdb/surrealdb.java/issues) · [.NET](https://github.com/surrealdb/surrealdb.net/issues)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New feature
+        - Improvement
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sdk
+    attributes:
+      label: Which SDK does this affect?
+      options:
+        - JavaScript / TypeScript
+        - Python
+        - Go
+        - Rust
+        - Java
+        - .NET
+        - PHP
+        - Kotlin
+        - Swift
+        - Haskell
+        - Elixir
+        - Dart
+        - C
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your suggestion related to a problem?
+      description: What is the use case in which this suggestion is relevant?
+      placeholder: A clear and concise description of what the problem is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution
+      description: Describe the API or behaviour you would like and how it might work.
+      placeholder: Include example code where helpful.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives you have considered.
+    validations:
+      required: true
+
+  - type: input
+    id: surrealdb_version
+    attributes:
+      label: SurrealDB version
+      description: Copy and paste the output of `surreal version`
+      placeholder: surreal 2.0.0 for macOS on aarch64
+    validations:
+      required: true
+
+  - type: input
+    id: sdk_version
+    attributes:
+      label: SDK version
+      description: The version of the SDK you are using
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: contribute
+    attributes:
+      label: Have you considered contributing this yourself?
+      description: Optionally provide further details...
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

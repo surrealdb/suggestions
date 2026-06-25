@@ -1,0 +1,68 @@
+name: Clean suggestion prefixes from discussion titles
+
+on:
+    discussion:
+        types: [created]
+
+permissions:
+    discussions: write
+
+jobs:
+    clean-title:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Clean discussion title
+              uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+              with:
+                  script: |
+                      const currentTitle = context.payload.discussion.title;
+
+                      const patterns = [
+                          /^\[?Suggestion[\]:\s-]{1,}\s*/i,
+                          /^\[?Feature[\s-]*request[\]:\s-]{1,}\s*/i,
+                          /^Feature:\s*/i,
+                          /^Improvement:\s*/i,
+                          /^\[?FR[\]:\s-]{1,}\s*/i,
+                      ];
+
+                      let cleanedTitle = currentTitle;
+
+                      for (const pattern of patterns) {
+                          cleanedTitle = cleanedTitle.replace(pattern, "");
+                      }
+
+                      cleanedTitle = cleanedTitle.trim();
+
+                      if (cleanedTitle !== currentTitle && cleanedTitle.length > 0) {
+                          console.log(`Original title: "${currentTitle}"`);
+                          console.log(`Cleaned title: "${cleanedTitle}"`);
+
+                          try {
+                              await github.graphql(
+                                  `
+                                  mutation($discussionId: ID!, $title: String!) {
+                                      updateDiscussion(input: {
+                                          discussionId: $discussionId,
+                                          title: $title
+                                      }) {
+                                          discussion {
+                                              id
+                                              title
+                                          }
+                                      }
+                                  }
+                              `,
+                                  {
+                                      discussionId: context.payload.discussion.node_id,
+                                      title: cleanedTitle,
+                                  },
+                              );
+
+                              console.log("Title updated successfully");
+                          } catch (error) {
+                              console.error("Failed to update discussion title:", error.message);
+                          }
+                      } else {
+                          console.log("No changes needed to the title");
+                      }

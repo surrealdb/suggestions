@@ -1,0 +1,98 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for suggesting an integration or ecosystem improvement!**
+
+        ### This category is for integrations and third-party tooling
+
+        Use this form for **new integrations, connectors, or improvements** to ecosystem tools: ORMs, frameworks, language servers, editor plugins, data pipelines, and third-party connectors.
+
+        **This is NOT for:**
+        - Reporting bugs in official SDKs → use the relevant SDK issue tracker or **SDKs** category
+        - Built-in SurrealDB server features → use **SurrealDB Server**
+        - Surrealist UI features → use **Surrealist**
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New integration or tool
+        - Improvement to existing integration
+    validations:
+      required: true
+
+  - type: input
+    id: integration_name
+    attributes:
+      label: Integration or tool name
+      description: The name of the integration, framework, or tool (for example Prisma, LangChain, or surrealql-language-server).
+    validations:
+      required: true
+
+  - type: input
+    id: integration_link
+    attributes:
+      label: Link to integration or documentation
+      description: A link to the project, docs, or repository if one exists.
+      placeholder: https://github.com/example/surrealdb-integration
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your suggestion related to a problem?
+      description: What is the use case in which this suggestion is relevant?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution
+      description: What would you like to see added or improved, and how might it work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives or workarounds you have considered.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contribute
+    attributes:
+      label: Have you considered contributing this yourself?
+      description: Optionally provide further details...
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

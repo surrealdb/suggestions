@@ -1,0 +1,108 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for suggesting an improvement to SurrealDB!**
+
+        ### This category is for the SurrealDB database engine
+
+        Use this form for **new features and improvements** to the SurrealDB database and its built-in capabilities: storage engines, networking protocols, authentication, permissions, live queries, graph features, and related server APIs.
+
+        **This is NOT for:**
+        - Reporting bugs → [surrealdb/surrealdb issues](https://github.com/surrealdb/surrealdb/issues/new/choose)
+        - SurrealQL language changes → use the **SurrealQL** category
+        - Client library features → use the **SDKs** category
+        - Surrealist UI ideas → use the **Surrealist** category
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord) or [surrealdb discussions](https://github.com/surrealdb/surrealdb/discussions)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      description: Is this a new feature or an improvement to something that already exists?
+      options:
+        - New feature
+        - Improvement
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: What component does this affect?
+      description: Is this a suggestion for the server or the Rust SDK?
+      options:
+        - SurrealDB Server
+        - SurrealDB Rust SDK
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your suggestion related to a problem?
+      description: What is the use case in which this suggestion is relevant?
+      placeholder: A clear and concise description of what the problem is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution
+      description: Describe the solution and how it might work.
+      placeholder: A clear and concise description of what you want to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives you have considered.
+      placeholder: A clear and concise description of any alternative solutions or features you have considered.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: SurrealDB version
+      description: Copy and paste the output of `surreal version`
+      placeholder: surreal 2.0.0 for macOS on aarch64
+    validations:
+      required: true
+
+  - type: textarea
+    id: contribute
+    attributes:
+      label: Have you considered contributing this yourself?
+      description: Optionally provide further details...
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true

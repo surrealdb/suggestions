@@ -1,0 +1,83 @@
+title: ""
+labels:
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thanks for suggesting an improvement to SurrealDB Cloud!**
+
+        ### This category is for the hosted cloud platform
+
+        Use this form for **new features and improvements** to [SurrealDB Cloud](https://surrealdb.com/cloud): instance management, billing, regions, networking, backups, observability, and cloud-specific workflows.
+
+        **This is NOT for:**
+        - Reporting bugs in Surrealist's cloud panel → [surrealdb/surrealist issues](https://github.com/surrealdb/surrealist/issues/new/choose)
+        - Self-hosted server features → use **SurrealDB Server**
+        - Account or billing support → contact support through [surrealdb.com/cloud](https://surrealdb.com/cloud)
+        - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
+
+  - type: dropdown
+    id: suggestion_type
+    attributes:
+      label: Suggestion type
+      options:
+        - New feature
+        - Improvement
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your suggestion related to a problem?
+      description: What is the use case in which this suggestion is relevant?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution
+      description: Describe the solution and how it might work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative methods
+      description: Describe alternatives you have considered.
+    validations:
+      required: true
+
+  - type: textarea
+    id: contribute
+    attributes:
+      label: Have you considered contributing this yourself?
+      description: Optionally provide further details...
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact details
+      description: How can we get in touch with you if we need more info?
+      placeholder: discord:username or email@example.com
+
+  - type: checkboxes
+    id: search
+    attributes:
+      label: Is there an existing suggestion for this?
+      description: Please [search existing discussions](https://github.com/surrealdb/suggestions/discussions) before submitting.
+      options:
+        - label: I have searched the existing discussions
+          required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this suggestion, you agree to follow our [Code of Conduct](https://github.com/surrealdb/suggestions/blob/main/CODE_OF_CONDUCT.md).
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
