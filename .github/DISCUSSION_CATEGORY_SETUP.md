@@ -13,16 +13,19 @@ After creating the repository on GitHub:
 3. Disable the default **General** and **Ideas** categories if you do not need
    them, or repurpose **Ideas** only if you prefer not to use the templates.
 
-| Category name | Slug | Description |
-| --- | --- | --- |
-| SurrealDB | `surrealdb` | Core database engine, storage, networking, and server APIs |
-| SurrealQL | `surrealql` | Query language syntax, functions, and operators |
-| Surrealist | `surrealist` | Surrealist web and desktop user interface |
-| SDKs | `sdks` | Official client libraries and language bindings |
-| Integrations | `integrations` | Third-party integrations, connectors, and ecosystem tools |
-| SurrealDB Cloud | `surrealdb-cloud` | Hosted cloud platform and management features |
-| Documentation | `documentation` | Structural improvements to surrealdb.com/docs |
-| I'm not sure | `not-sure` | When you are unsure which product area fits |
+| Category name | Slug | Emoji | Description |
+| --- | --- | --- | --- |
+| SurrealDB | `surrealdb` | 🗄️ | Core database engine, storage, networking, and server APIs |
+| SurrealQL | `surrealql` | ⌨️ | Query language syntax, functions, and operators |
+| Surrealist | `surrealist` | 🎨 | Surrealist web and desktop user interface |
+| SDKs | `sdks` | 📦 | Official client libraries and language bindings |
+| Integrations | `integrations` | 🔗 | Third-party integrations, connectors, and ecosystem tools |
+| SurrealDB Cloud | `surrealdb-cloud` | ☁️ | Hosted cloud platform and management features |
+| Documentation | `documentation` | 📖 | Structural improvements to surrealdb.com/docs |
+| I'm not sure | `not-sure` | 🤷 | When you are unsure which product area fits |
+
+Set each emoji in the category editor when creating or editing the category in
+**Discussions → Categories**.
 
 ## Suggested labels
 
