@@ -1,8 +1,11 @@
 <br>
 
-<div align="center">
-	<img src="https://raw.githubusercontent.com/surrealdb/.github/main/img/black/hero.png" alt="SurrealDB" width="480">
-</div>
+<a href="https://surrealdb.com#gh-dark-mode-only" target="_blank">
+    <img width="100%" src="https://raw.githubusercontent.com/surrealdb/.github/main/img/white/hero.png" alt="SurrealDB Hero">
+</a>
+<a href="https://surrealdb.com#gh-light-mode-only" target="_blank">
+    <img width="100%" src="https://raw.githubusercontent.com/surrealdb/.github/main/img/black/hero.png" alt="SurrealDB Hero">
+</a>
 
 <br>
 
