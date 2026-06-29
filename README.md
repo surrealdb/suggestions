@@ -61,7 +61,9 @@ Thanks for taking the time to share an idea with us. A good suggestion is worth 
 
 Found a thread you like? Use the upvote at the top of the post, or reply with how you would use the feature. Both are useful signals for the team and the community.
 
-[Open a new discussion →](https://github.com/surrealdb/suggestions/discussions/new/choose)
+<a href="https://github.com/surrealdb/suggestions/discussions/new/choose">
+	<img src="./.assets/post-discussion.png" alt="Post a new discussion">
+</a>
 
 ## Bugs and support
 
