@@ -4,11 +4,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Thanks for suggesting an improvement to Surrealist!**
+        **Thanks for suggesting an improvement to SurrealDB Studio!**
 
-        ### This category is for the Surrealist user interface
+        ### This category is for the SurrealDB Studio user interface
 
-        Use this form for **new features and improvements** to [Surrealist](https://surrealdb.com/surrealist): the query view, explorer, designer, cloud management panel, Sidekick, and other UI workflows.
+        Use this form for **new features and improvements** to [SurrealDB Studio](https://surrealdb.com/surrealist): the query view, explorer, designer, cloud management panel, Sidekick, and other UI workflows.
 
         **This is NOT for:**
         - Reporting bugs → [surrealdb/surrealist issues](https://github.com/surrealdb/surrealist/issues/new/choose)

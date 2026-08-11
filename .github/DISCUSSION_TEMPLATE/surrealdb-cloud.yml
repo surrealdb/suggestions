@@ -11,7 +11,7 @@ body:
         Use this form for **new features and improvements** to [SurrealDB Cloud](https://surrealdb.com/cloud): instance management, billing, regions, networking, backups, observability, and cloud-specific workflows.
 
         **This is NOT for:**
-        - Reporting bugs in Surrealist's cloud panel → [surrealdb/surrealist issues](https://github.com/surrealdb/surrealist/issues/new/choose)
+        - Reporting bugs in SurrealDB Studio's cloud panel → [surrealdb/surrealist issues](https://github.com/surrealdb/surrealist/issues/new/choose)
         - Self-hosted server features → use **SurrealDB Server**
         - Account or billing support → contact support through [surrealdb.com/cloud](https://surrealdb.com/cloud)
         - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
