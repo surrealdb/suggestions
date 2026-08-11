@@ -51,7 +51,7 @@ Welcome to the SurrealDB Suggestions repository, the place to suggest new featur
 Thanks for taking the time to share an idea with us. A good suggestion is worth writing properly, and the extra detail usually pays off: it helps other people grasp your use case, see why it matters, and decide whether they would benefit from it too.
 
 1. Start by [searching existing discussions](https://github.com/surrealdb/suggestions/discussions). If someone has already suggested the same thing, please upvote their thread or add your perspective in a comment. That keeps demand in one place and is genuinely helpful.
-2. When you are ready to post something new, open [Discussions](https://github.com/surrealdb/suggestions/discussions/new/choose) and pick the category that fits best. Surrealist for interface ideas, SDKs for client library changes, SurrealDB Server for the engine, and so on.
+2. When you are ready to post something new, open [Discussions](https://github.com/surrealdb/suggestions/discussions/new/choose) and pick the category that fits best. SurrealDB Studio for interface ideas, SDKs for client library changes, SurrealDB Server for the engine, and so on.
 3. Fill in the template for that category. The forms are there to guide you, not to catch you out.
 4. Aim to cover the points that tend to make a suggestion easy to evaluate:
    - What problem does it solve, or what workflow would it improve?
@@ -72,7 +72,7 @@ If something is not working as documented, open an issue in the project that own
 | Area | Issue tracker |
 | --- | --- |
 | SurrealDB Server & Rust SDK | [surrealdb/surrealdb](https://github.com/surrealdb/surrealdb/issues) |
-| Surrealist | [surrealdb/surrealist](https://github.com/surrealdb/surrealist/issues) |
+| SurrealDB Studio | [surrealdb/surrealist](https://github.com/surrealdb/surrealist/issues) |
 | SDKs | Open an issue in the relevant SDK repository |
 
 If you are not sure which tracker to use, ask on [Discord](https://surrealdb.com/discord) or in [surrealdb/surrealdb discussions](https://github.com/surrealdb/surrealdb/discussions).

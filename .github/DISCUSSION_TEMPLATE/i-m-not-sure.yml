@@ -55,7 +55,7 @@ body:
       label: What areas might this affect?
       description: Take your best guess at which parts of the ecosystem this might involve. (optional)
       placeholder: |
-        Example: Maybe SurrealDB Server for storage, Surrealist for visualisation, and the JavaScript SDK for client access?
+        Example: Maybe SurrealDB Server for storage, SurrealDB Studio for visualisation, and the JavaScript SDK for client access?
 
   - type: textarea
     id: alternatives

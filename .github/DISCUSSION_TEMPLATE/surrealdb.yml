@@ -14,7 +14,7 @@ body:
         - Reporting bugs → [surrealdb/surrealdb issues](https://github.com/surrealdb/surrealdb/issues/new/choose)
         - SurrealQL language changes → use the **SurrealQL** category
         - Client library features → use the **SDKs** category
-        - Surrealist UI ideas → use the **Surrealist** category
+        - SurrealDB Studio UI ideas → use the **SurrealDB Studio** category
         - Questions or troubleshooting → [Discord](https://surrealdb.com/discord) or [surrealdb discussions](https://github.com/surrealdb/surrealdb/discussions)
 
   - type: dropdown

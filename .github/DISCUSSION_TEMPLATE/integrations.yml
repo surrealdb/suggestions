@@ -13,7 +13,7 @@ body:
         **This is NOT for:**
         - Reporting bugs in official SDKs → use the relevant SDK issue tracker or **SDKs** category
         - Built-in SurrealDB server features → use **SurrealDB Server**
-        - Surrealist UI features → use **Surrealist**
+        - SurrealDB Studio UI features → use **SurrealDB Studio**
         - Questions or troubleshooting → [Discord](https://surrealdb.com/discord)
 
   - type: dropdown
